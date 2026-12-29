@@ -171,7 +171,9 @@ function updateView(pad) {
   });
   view.parts.forEach(({ el, index }) => {
     const b = pad.buttons[index];
-    const amount = b ? Math.max(b.value, b.pressed ? 1 : 0) : 0;
+    // Follow the analog value: triggers report "pressed" early in the pull, so
+    // only use that flag when there is no value to show.
+    const amount = b ? b.value || (b.pressed ? 1 : 0) : 0;
     el.style.setProperty('--press', Math.round(amount * 100) + '%');
   });
   view.knobs.forEach((el, i) => {
