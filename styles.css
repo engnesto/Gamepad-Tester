@@ -36,7 +36,9 @@ footer{text-align:center;color:#999;padding:25px;font-size:13px}
 .gamepad-tab:disabled{cursor:default}
 .controller-info h2{overflow-wrap:anywhere}
 .live-controller{flex:none;width:300px;max-width:100%}.live-controller svg{display:block;width:100%}
-.shell{fill:#dfe3e8}.well{fill:#c3cad4}.part{fill:color-mix(in srgb,#2f95f5 var(--press,0%),#7d8794)}
+.shell,.well{fill:#fff;stroke:#c5d8ec;stroke-width:4.5}.shell-shadow{fill:#edf2fa}.grip{fill:none;stroke:#edf2fa;stroke-width:4.5}
+.part{fill:color-mix(in srgb,#2f95f5 var(--press,0%),#fff);stroke:#000;stroke-width:4.5;stroke-linejoin:round}.part.arm{stroke:none}
+.dpad-line{fill:none;stroke:#000;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.arrow{fill:#000}
 .button-cell.pressed{color:#1a6fc0;font-weight:700}
 .tools{display:flex;flex-wrap:wrap;gap:20px;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
 .tool{flex:1 1 220px;text-align:center}.tool h3{font-size:15px;font-weight:500;margin:0 0 8px}

@@ -54,29 +54,45 @@ function renderTabs(pads) {
 
 /* ---------- Controller view (built once per controller, then updated) ---------- */
 
+// One face button, drawn pointing up from the centre of its cluster.
+const PETAL = 'M-16 -40.5Q0 -45.5 16 -40.5Q23.5 -37 18 -28.5L6 -16.5Q0 -11 -6 -16.5L-18 -28.5Q-23.5 -37 -16 -40.5Z';
+const BODY = 'M304 283H601C654 283 699 313 716 357C745 440 796 560 796 645C796 703 778 738 724 738C704 738 687 716 661 684C630 646 609 604 565 604H340C296 604 275 646 244 684C218 716 201 738 181 738C127 738 108 703 108 645C108 560 160 440 189 357C206 313 251 283 304 283Z';
+
+// Button indices are listed clockwise from the top.
+function petals(cx, cy, indices) {
+  return `<circle class="well" cx="${cx}" cy="${cy}" r="59.8"/>` + indices.map((b, i) =>
+    `<path data-b="${b}" class="part" d="${PETAL}" transform="translate(${cx} ${cy}) rotate(${i * 90})"/>`).join('');
+}
+
+// Plus-shaped D-pad. Each arm fills on its own; the outline is drawn once on
+// top so there are no lines between the arms.
+function dpad(cx, cy, indices) {
+  const turned = draw => indices.map((b, i) => `<g transform="rotate(${i * 90})">${draw(b)}</g>`).join('');
+  return `<circle class="well" cx="${cx}" cy="${cy}" r="59.8"/>
+    <g transform="translate(${cx} ${cy})">
+      ${turned(b => `<path data-b="${b}" class="part arm" d="M0 0L-14 -14V-40a4 4 0 0 1 4 -4H10a4 4 0 0 1 4 4V-14Z"/>`)}
+      ${turned(() => '<path class="dpad-line" d="M-14 -14V-40a4 4 0 0 1 4 -4H10a4 4 0 0 1 4 4V-14"/><path class="arrow" d="M0 -37L7 -27H-7Z"/>')}
+    </g>`;
+}
+
 // data-b is the button index in the W3C "standard" gamepad layout.
 const CONTROLLER_SVG = `
-  <svg viewBox="0 0 300 215" role="img" aria-label="Live controller state">
-    <rect data-b="6" class="part" x="62" y="4" width="44" height="22" rx="8"/>
-    <rect data-b="7" class="part" x="194" y="4" width="44" height="22" rx="8"/>
-    <rect data-b="4" class="part" x="54" y="31" width="60" height="12" rx="6"/>
-    <rect data-b="5" class="part" x="186" y="31" width="60" height="12" rx="6"/>
-    <path class="shell" d="M75 48H225C258 48 272 78 282 128C292 178 288 205 268 205C244 205 232 168 208 168H92C68 168 56 205 32 205C12 205 8 178 18 128C28 78 42 48 75 48Z"/>
-    <rect data-b="12" class="part" x="67" y="69" width="14" height="18" rx="3"/>
-    <rect data-b="13" class="part" x="67" y="101" width="14" height="18" rx="3"/>
-    <rect data-b="14" class="part" x="49" y="87" width="18" height="14" rx="3"/>
-    <rect data-b="15" class="part" x="81" y="87" width="18" height="14" rx="3"/>
-    <circle data-b="3" class="part" cx="226" cy="74" r="9"/>
-    <circle data-b="1" class="part" cx="246" cy="94" r="9"/>
-    <circle data-b="0" class="part" cx="226" cy="114" r="9"/>
-    <circle data-b="2" class="part" cx="206" cy="94" r="9"/>
-    <rect data-b="8" class="part" x="122" y="78" width="16" height="9" rx="4"/>
-    <rect data-b="9" class="part" x="162" y="78" width="16" height="9" rx="4"/>
-    <circle data-b="16" class="part" cx="150" cy="100" r="8"/>
-    <circle class="well" cx="110" cy="136" r="23"/>
-    <circle class="well" cx="190" cy="136" r="23"/>
-    <circle data-b="10" data-stick="0" class="part" cx="110" cy="136" r="14"/>
-    <circle data-b="11" data-stick="1" class="part" cx="190" cy="136" r="14"/>
+  <svg viewBox="100 130 704 650" role="img" aria-label="Live controller state">
+    <path data-b="6" class="part" d="M300 163a22.5 22.5 0 0 1 45 0V196a12 12 0 0 1 -12 12H312a12 12 0 0 1 -12 -12Z"/>
+    <path data-b="7" class="part" d="M562 163a22.5 22.5 0 0 1 45 0V196a12 12 0 0 1 -12 12H574a12 12 0 0 1 -12 -12Z"/>
+    <rect data-b="4" class="part" x="279" y="235" width="66" height="21" rx="10.5"/>
+    <rect data-b="5" class="part" x="562" y="235" width="66" height="21" rx="10.5"/>
+    <path class="shell-shadow" d="${BODY}" transform="translate(0 31)"/>
+    <path class="shell" d="${BODY}"/>
+    <path class="grip" d="M151 471L306 609M753 471L599 609"/>
+    <circle class="well" cx="281.4" cy="390.8" r="59.8"/>
+    <circle class="well" cx="544.4" cy="514.8" r="59.8"/>
+    ${dpad(365.4, 514.8, [12, 15, 13, 14])}
+    ${petals(625.4, 390.8, [3, 1, 0, 2])}
+    <circle data-b="8" class="part" cx="396" cy="394" r="16"/>
+    <circle data-b="9" class="part" cx="514" cy="394" r="16"/>
+    <circle data-b="10" data-stick="0" class="part" cx="281.4" cy="390.8" r="44.7"/>
+    <circle data-b="11" data-stick="1" class="part" cx="544.4" cy="514.8" r="44.7"/>
   </svg>`;
 
 function canVibrate(pad) {
@@ -179,7 +195,7 @@ function updateView(pad) {
   view.knobs.forEach((el, i) => {
     const x = pad.axes[i * 2] || 0;
     const y = pad.axes[i * 2 + 1] || 0;
-    el.setAttribute('transform', `translate(${x * 10} ${y * 10})`);
+    el.setAttribute('transform', `translate(${x * 22} ${y * 22})`);
   });
   view.sticks.forEach((stick, i) => updateStick(stick, pad.axes[i * 2], pad.axes[i * 2 + 1]));
 }
