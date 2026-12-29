@@ -78,8 +78,8 @@ function dpad(cx, cy, indices) {
 // data-b is the button index in the W3C "standard" gamepad layout.
 const CONTROLLER_SVG = `
   <svg viewBox="100 130 704 650" role="img" aria-label="Live controller state">
-    <path data-b="6" class="part" d="M300 163a22.5 22.5 0 0 1 45 0V196a12 12 0 0 1 -12 12H312a12 12 0 0 1 -12 -12Z"/>
-    <path data-b="7" class="part" d="M562 163a22.5 22.5 0 0 1 45 0V196a12 12 0 0 1 -12 12H574a12 12 0 0 1 -12 -12Z"/>
+    <path data-b="6" class="part" d="M279 163a22.5 22.5 0 0 1 45 0V196a12 12 0 0 1 -12 12H291a12 12 0 0 1 -12 -12Z"/>
+    <path data-b="7" class="part" d="M583 163a22.5 22.5 0 0 1 45 0V196a12 12 0 0 1 -12 12H595a12 12 0 0 1 -12 -12Z"/>
     <rect data-b="4" class="part" x="279" y="235" width="66" height="21" rx="10.5"/>
     <rect data-b="5" class="part" x="562" y="235" width="66" height="21" rx="10.5"/>
     <path class="shell-shadow" d="${BODY}" transform="translate(0 31)"/>
